@@ -1,0 +1,9 @@
+{
+  "name": "rashi-ratna",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A rule-based Vedic gemstone (navratna) recommendation app.",
+  "scripts": {
+    "test": "node tests/engine.test.js"
+  }
+}

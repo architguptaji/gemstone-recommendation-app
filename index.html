@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rashi Ratna — Find Your Gemstone</title>
+  <meta name="description" content="A simple, rule-based guide to traditional Vedic gemstone (navratna) recommendations based on your Rashi and Nakshatra." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-glyph" aria-hidden="true">✦</span>
+      <span class="brand-name">Rashi Ratna</span>
+    </div>
+    <nav class="topnav" aria-label="Main navigation">
+      <button class="nav-link active" data-view="home" aria-current="page">Home</button>
+      <button class="nav-link" data-view="form">Find My Gem</button>
+      <button class="nav-link" data-view="library">Navaratna Library</button>
+      <button class="nav-link" data-view="history">My Readings</button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ============ HOME ============ -->
+    <section id="view-home" class="view active" aria-labelledby="home-title">
+      <div class="hero">
+        <div class="hero-text">
+          <p class="eyebrow">Vedic gemstone guidance</p>
+          <h1 id="home-title">Find the gemstone<br />written in your chart</h1>
+          <p class="lede">
+            Rashi Ratna gives you a quick, rule-based gemstone suggestion using
+            two details from your birth chart — your Rashi (moon sign) and
+            Nakshatra (lunar mansion) — based on traditional Vedic
+            correspondences.
+          </p>
+          <button class="btn btn-primary" data-view="form">Find my gemstone</button>
+          <p class="hero-note">Takes about a minute. No sign-up needed.</p>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="ring" id="gem-ring"></div>
+          <div class="ring-center">
+            <span class="ring-center-glyph">✦</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="how-it-works">
+        <h2>How the recommendation works</h2>
+        <ol class="steps">
+          <li>
+            <span class="step-num">01</span>
+            <div>
+              <h3>Your Rashi sets the primary stone</h3>
+              <p>Each Rashi (moon sign) has a ruling planet, and each planet has a corresponding gemstone — this becomes your primary suggestion.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">02</span>
+            <div>
+              <h3>Your Nakshatra refines it</h3>
+              <p>We compare your Nakshatra's ruling planet with your Rashi's. If they're traditionally friendly, we suggest a complementary stone — if they clash, we flag it for a professional opinion.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">03</span>
+            <div>
+              <h3>You get practical detail</h3>
+              <p>Metal, finger, day to wear, a substitute stone, and the benefits most relevant to what you're focused on right now.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ FORM ============ -->
+    <section id="view-form" class="view" aria-labelledby="form-title">
+      <div class="panel narrow">
+        <p class="eyebrow">Step 1</p>
+        <h1 id="form-title">Tell us about your chart</h1>
+        <p class="lede">
+          Don't know your Rashi or Nakshatra offhand? They're shown on your
+          janam kundli (birth chart) — most astrology apps and pandits can
+          generate one from your date, time and place of birth.
+        </p>
+
+        <form id="gem-form" novalidate>
+          <div class="field">
+            <label for="input-name">Your name <span class="optional">(optional)</span></label>
+            <input type="text" id="input-name" name="name" placeholder="e.g. Aarav" autocomplete="given-name" />
+          </div>
+
+          <div class="field">
+            <label for="input-rashi">Rashi (moon sign)</label>
+            <select id="input-rashi" name="rashi" required>
+              <option value="" disabled selected>Select your Rashi</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="input-nakshatra">Nakshatra (lunar mansion)</label>
+            <select id="input-nakshatra" name="nakshatra" required>
+              <option value="" disabled selected>Select your Nakshatra</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="input-focus">What are you most focused on right now? <span class="optional">(optional)</span></label>
+            <select id="input-focus" name="focus">
+              <option value="general" selected>General well-being</option>
+            </select>
+          </div>
+
+          <p id="form-error" class="form-error" role="alert" hidden></p>
+
+          <button type="submit" class="btn btn-primary">Reveal my gemstone</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============ RESULT ============ -->
+    <section id="view-result" class="view" aria-labelledby="result-title">
+      <div class="panel" id="result-content">
+        <!-- Populated by app.js -->
+      </div>
+    </section>
+
+    <!-- ============ LIBRARY ============ -->
+    <section id="view-library" class="view" aria-labelledby="library-title">
+      <p class="eyebrow">Reference</p>
+      <h1 id="library-title">The Navaratna — nine gemstones</h1>
+      <p class="lede">
+        Each of the nine planets in Vedic astrology has a corresponding
+        gemstone. Tap any stone to see what it's traditionally linked to.
+      </p>
+      <div class="library-grid" id="library-grid">
+        <!-- Populated by app.js -->
+      </div>
+    </section>
+
+    <!-- ============ HISTORY ============ -->
+    <section id="view-history" class="view" aria-labelledby="history-title">
+      <div class="history-header">
+        <div>
+          <p class="eyebrow">Saved on this device</p>
+          <h1 id="history-title">My readings</h1>
+        </div>
+        <button class="btn btn-ghost" id="clear-history" hidden>Clear all</button>
+      </div>
+      <div id="history-list">
+        <!-- Populated by app.js -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>
+      Rashi Ratna is a guidance tool based on traditional Vedic correspondences.
+      It is not a substitute for a personalised consultation with a qualified
+      astrologer, and gemstone choices should not replace medical or financial advice.
+    </p>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
